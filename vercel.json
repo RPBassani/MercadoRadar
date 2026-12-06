@@ -1,1 +1,0 @@
-{"framework": null, "installCommand": "", "buildCommand": "mkdir -p dist && cp -r *.html *.css *.js *.json *.png *.svg *.ico assets css js img icons dist/ 2>/dev/null || true", "outputDirectory": "dist"}
