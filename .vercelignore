@@ -1,2 +1,5 @@
 scraper/
 .github/
+requirements.txt
+pyproject.toml
+*.py
