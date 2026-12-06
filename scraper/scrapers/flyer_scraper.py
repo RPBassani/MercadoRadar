@@ -501,7 +501,15 @@ def scrape_flyer_store(store_key: str, dry_run: bool = False) -> List[Dict[str, 
     if not flyers:
         return []
 
-    gemini_api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    gemini_api_key = (
+        (os.getenv("GEMINI_API_KEY") or "")
+        .replace("\r", "")
+        .replace("\n", "")
+        .strip()
+        .strip('"')
+        .strip("'")
+        .strip()
+    )
     if not _is_valid_gemini_key(gemini_api_key):
         if dry_run:
             logger.warning(

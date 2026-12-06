@@ -29,7 +29,9 @@ MIN_DELAY_SEC = 1.2
 MAX_DELAY_SEC = 2.8
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-MAX_FLYER_FILES_PER_STORE = int(os.getenv("MAX_FLYER_FILES_PER_STORE", "3"))
+MAX_FLYER_FILES_PER_STORE = int(
+    (os.getenv("MAX_FLYER_FILES_PER_STORE") or "3").strip().strip('"').strip("'") or "3"
+)
 MIN_FLYER_IMAGE_BYTES = 25_000  # Ignora ícones/logos pequenos (< 25 KB)
 MAX_FLYER_FILE_BYTES = 18 * 1024 * 1024  # Limite seguro para envio em memória ao Gemini
 

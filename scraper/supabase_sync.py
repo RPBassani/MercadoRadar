@@ -45,17 +45,29 @@ def _parse_iso_utc(raw_ts: Optional[str]) -> Optional[datetime]:
     return dt.astimezone(timezone.utc)
 
 
+def _sanitize_env(raw: Optional[str]) -> str:
+    """Remove espaços, quebras de linha e aspas envolventes de variáveis de ambiente."""
+    return (
+        str(raw or "")
+        .replace("\r", "")
+        .replace("\n", "")
+        .strip()
+        .strip('"')
+        .strip("'")
+        .strip()
+    )
+
+
 class SupabaseSync:
     """Gerencia leitura de cache em memória e inserção deduplicada no Supabase."""
 
     def __init__(self, url: Optional[str] = None, key: Optional[str] = None) -> None:
-        self.url = (url or os.getenv("SUPABASE_URL") or "").strip()
-        self.key = (
+        self.url = _sanitize_env(url or os.getenv("SUPABASE_URL"))
+        self.key = _sanitize_env(
             key
             or os.getenv("SUPABASE_KEY")
             or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
-            or ""
-        ).strip()
+        )
 
         if not self.url or not self.key:
             raise RuntimeError(
@@ -63,6 +75,12 @@ class SupabaseSync:
                 "(ou execute com --dry-run para testar sem gravar no banco)."
             )
 
+        logger.info(
+            "Inicializando cliente Supabase | len(SUPABASE_URL)=%d | starts_with_https=%s | len(SUPABASE_KEY)=%d",
+            len(self.url),
+            self.url.startswith("https://"),
+            len(self.key),
+        )
         self.client: Client = create_client(self.url, self.key)
 
         # Caches em memória para minimizar chamadas HTTP durante a execução

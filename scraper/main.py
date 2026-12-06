@@ -31,8 +31,8 @@ def configure_logging() -> None:
 
 
 def load_environment() -> None:
-    load_dotenv(SCRAPER_DIR / ".env")
-    load_dotenv(SCRAPER_DIR.parent / ".env")
+    load_dotenv(SCRAPER_DIR / ".env", override=False)
+    load_dotenv(SCRAPER_DIR.parent / ".env", override=False)
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
