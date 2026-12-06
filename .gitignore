@@ -1,0 +1,16 @@
+# Ambiente virtual e segredos locais do scraper
+scraper/.env
+scraper/.venv/
+.env
+
+# Artefatos Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/

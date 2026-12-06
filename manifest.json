@@ -1,0 +1,19 @@
+{
+  "name": "MercadoRadar — Comparador de Preços",
+  "short_name": "MercadoRadar",
+  "description": "Compare preços de supermercados regionais, descubra ofertas e otimize sua lista de compras.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
